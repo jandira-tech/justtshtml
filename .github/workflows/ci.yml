@@ -4,13 +4,20 @@ on:
   push:
     branches: [main]
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  # PR runs share a per-PR group; the 'closed' event (merge) joins it and cancels in-flight checks.
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
+    if: github.event.action != 'closed'
     runs-on: self-hosted
     steps:
       - uses: actions/checkout@v5
