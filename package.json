@@ -68,19 +68,20 @@
     "prepublishOnly": "bun run build && bun run publint && bun run attw"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "^0.18.2",
+    "@arethetypeswrong/cli": "^0.18.5",
     "@types/node": "^25.6.0",
     "@typescript/native-preview": "7.0.0-dev.20260504.1",
-    "@vitest/coverage-v8": "^4.1.5",
+    "@vitest/coverage-v8": "^5.1.2",
     "bumpp": "^11.0.1",
     "c8": "^11.0.0",
-    "oxfmt": "^0.47.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.62.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "publint": "^0.3.18",
     "tsx": "^4.21.0",
     "typedoc": "^0.28.19",
     "typescript": "^6.0.3",
-    "vite-plus": "^0.1.20"
+    "vite-plus": "^1.9.0"
   },
   "engines": {
     "node": ">=20"
