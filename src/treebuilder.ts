@@ -761,7 +761,20 @@ function handleBodyStartSimpleVoid(self: any, token: Tag): ModeHandlerResult {
   return null;
 }
 
+function fragmentContextIsSelect(self: any): boolean {
+  const ctx = self.fragment_context;
+  if (ctx == null) return false;
+  if (ctx.namespace != null && ctx.namespace !== "html") return false;
+  return (ctx.tag_name || ctx.tagName || "").toLowerCase() === "select";
+}
+
 function handleBodyStartInput(self: any, token: Tag): ModeHandlerResult {
+  // Spec: if the fragment context element is a select element, parse error
+  // and ignore the token.
+  if (fragmentContextIsSelect(self)) {
+    self._parse_error("unexpected-start-tag-ignored", token.name);
+    return null;
+  }
   let inputType = null;
   const attrs = token.attrs || {};
   for (const [name, value] of Object.entries(attrs)) {
@@ -2066,6 +2079,10 @@ function modeInSelect(self: any, token: any): ModeHandlerResult {
         self._parse_error("unexpected-start-tag-implies-end-tag", name);
         self._pop_until_any_inclusive(new Set(["select"]));
         self._reset_insertion_mode();
+        return null;
+      }
+      if (name === "input" && fragmentContextIsSelect(self)) {
+        self._parse_error("unexpected-start-tag-ignored", name);
         return null;
       }
       if (name === "input" || name === "textarea") {
