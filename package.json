@@ -83,6 +83,10 @@
     "typescript": "^6.0.3",
     "vite-plus": "^1.12.0"
   },
+  "overrides": {
+    "glob": "^15.0.21",
+    "minimatch": "^11.0.33"
+  },
   "engines": {
     "node": ">=20"
   },
