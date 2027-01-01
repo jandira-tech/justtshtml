@@ -139,11 +139,18 @@ bun run build           # vp pack
 
 ## Running the html5lib-tests conformance suite locally
 
-Check out the fixtures into the repo root:
+Check out the fixtures into the repo root, at the commit CI pins
+(`HTML5LIB_TESTS_REF` = `9329e64694e7835d0dcff9811e22856ef6ad16f9`):
 
 ```bash
 git clone https://github.com/html5lib/html5lib-tests
+git -C html5lib-tests checkout 9329e64694e7835d0dcff9811e22856ef6ad16f9
 ```
+
+Upstream later moved the tree-construction fixtures to
+[WPT](https://github.com/web-platform-tests/wpt/tree/master/html/syntax/parsing)
+and added tokenizer fixtures for HTML processing instructions, which this
+parser does not implement yet, so an unpinned checkout fails.
 
 Then:
 
