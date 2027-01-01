@@ -96,10 +96,15 @@
 </code><button type="button">Copy</button></pre>
 
 <h2 id="running-the-html5lib-tests-conformance-suite-locally" class="tsd-anchor-link">Running the html5lib-tests conformance suite locally<a href="#running-the-html5lib-tests-conformance-suite-locally" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>Check out the fixtures into the repo root:</p>
-<pre><code class="bash"><span class="hl-0">git</span><span class="hl-1"> </span><span class="hl-2">clone</span><span class="hl-1"> </span><span class="hl-2">https://github.com/html5lib/html5lib-tests</span>
+<p>Check out the fixtures into the repo root, at the commit CI pins
+(<code>HTML5LIB_TESTS_REF</code> = <code>9329e64694e7835d0dcff9811e22856ef6ad16f9</code>):</p>
+<pre><code class="bash"><span class="hl-0">git</span><span class="hl-1"> </span><span class="hl-2">clone</span><span class="hl-1"> </span><span class="hl-2">https://github.com/html5lib/html5lib-tests</span><br/><span class="hl-0">git</span><span class="hl-1"> </span><span class="hl-6">-C</span><span class="hl-1"> </span><span class="hl-2">html5lib-tests</span><span class="hl-1"> </span><span class="hl-2">checkout</span><span class="hl-1"> </span><span class="hl-2">9329e64694e7835d0dcff9811e22856ef6ad16f9</span>
 </code><button type="button">Copy</button></pre>
 
+<p>Upstream later moved the tree-construction fixtures to
+<a href="https://github.com/web-platform-tests/wpt/tree/master/html/syntax/parsing">WPT</a>
+and added tokenizer fixtures for HTML processing instructions, which this
+parser does not implement yet, so an unpinned checkout fails.</p>
 <p>Then:</p>
 <pre><code class="bash"><span class="hl-0">bun</span><span class="hl-1"> </span><span class="hl-2">run</span><span class="hl-1"> </span><span class="hl-2">test:html5lib</span><span class="hl-1">   </span><span class="hl-3"># runs all of the scripts below in order</span>
 </code><button type="button">Copy</button></pre>
